@@ -1,7 +1,9 @@
 {
   "name": "symptomverse",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "SymptomVerse – AI-powered interactive health simulation platform (educational).",
+  "scripts": {
+    "build": "node tools/build.mjs"
+  },
   "engines": { "node": ">=18" }
 }
