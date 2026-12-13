@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo library builder · SymptomVerse</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .lib-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .8rem; }
+  .lib-card.off { opacity: .45; }
+  .lib-card .reveal { margin: 0 0 .6rem; }
+  .lib-card label { font-weight: 400; display: flex; gap: .4rem; align-items: center; font-size: .85rem; margin: .15rem 0; }
+  .objs { columns: 2; font-size: .85rem; }
+  .row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; }
+  .row .field { margin: 0; }
+  #log { font-size: .85rem; color: var(--muted); white-space: pre-line; }
+</style>
+</head>
+<body data-page="">
+<main class="wrap" style="padding:32px 0 64px">
+  <span class="eyebrow">Team tool</span>
+  <h1 style="font-size:2rem">AI photo library builder</h1>
+  <p class="lead">Generates realistic photos with Gemini, finds the objects in them, and lets you check every object before saving. The saved library is used whenever the live AI service is not available.</p>
+  <div class="notice" style="margin-bottom:1.2rem"><strong>How to use:</strong> 1) Generate photos. 2) Untick wrong objects or bad photos. 3) Press “Download library.json”. 4) Upload the file to GitHub as <code>assets/library/library.json</code> (replace the old one). Vercel publishes it automatically.</div>
+
+  <div class="panel">
+    <div class="row">
+      <div class="field"><label for="key">Admin key (from Vercel: ADMIN_KEY)</label><input type="text" id="key" placeholder="optional, skips the hourly limit"></div>
+      <div class="field"><label for="count">Photos per environment</label><select id="count"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+      <div class="field"><label>Environments</label><div id="envs" style="display:flex;gap:.8rem;flex-wrap:wrap"></div></div>
+    </div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+      <button class="btn btn-primary" id="gen" type="button">Generate photos</button>
+      <button class="btn btn-soft" id="loadOld" type="button">Load current library</button>
+      <button class="btn btn-ghost" id="dl" type="button">Download library.json</button>
+    </div>
+    <p id="log"></p>
+  </div>
+  <div class="lib-grid" id="grid"></div>
+</main>
+<script>
+{
+  const ENVS = ["supermarket", "cafe", "classroom", "street"];
+  const items = []; // { environment, image, objects:[{...,keep}], keep, model }
+  const $ = s => document.querySelector(s), log = t => $("#log").textContent = t;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  $("#envs").innerHTML = ENVS.map(e => `<label style="font-weight:400"><input type="checkbox" value="${e}" checked> ${e}</label>`).join("");
+
+  function render() {
+    $("#grid").innerHTML = items.map((it, i) => `
+      <div class="lib-card ${it.keep ? "" : "off"}">
+        <div class="reveal" style="aspect-ratio:16/9"><img src="${it.image}" alt="">${it.objects.filter(o => o.keep).map(o => `<div class="obj-box" style="left:${o.x * 100}%;top:${o.y * 100}%;width:${o.w * 100}%;height:${o.h * 100}%"><span>${esc(o.label)}</span></div>`).join("")}</div>
+        <label><input type="checkbox" data-scene="${i}" ${it.keep ? "checked" : ""}> <strong>Keep this photo</strong> · ${esc(it.environment)} · ${it.objects.filter(o => o.keep).length} objects</label>
+        <div class="objs">${it.objects.map((o, k) => `<label><input type="checkbox" data-obj="${i}:${k}" ${o.keep ? "checked" : ""}> ${esc(o.label)}</label>`).join("")}</div>
+      </div>`).join("");
+  }
+  $("#grid").addEventListener("change", e => {
+    const t = e.target;
+    if (t.dataset.scene) items[+t.dataset.scene].keep = t.checked;
+    if (t.dataset.obj) { const [i, k] = t.dataset.obj.split(":").map(Number); items[i].objects[k].keep = t.checked; }
+    render();
+  });
+
+  $("#gen").onclick = async () => {
+    const envs = [...document.querySelectorAll("#envs input:checked")].map(i => i.value), n = +$("#count").value;
+    const headers = { "Content-Type": "application/json" }; if ($("#key").value) headers["x-admin-key"] = $("#key").value.trim();
+    let done = 0, total = envs.length * n;
+    for (const environment of envs) for (let k = 0; k < n; k++) {
+      log(`Generating ${done + 1} of ${total} (${environment})… this takes 15–40 seconds per photo.`);
+      try {
+        const r = await fetch("/api/scene", { method: "POST", headers, body: JSON.stringify({ condition: "cataract", environment }) });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || r.status);
+        items.push({ environment, image: d.image, model: d.model, keep: d.objects.length >= 6, objects: d.objects.map(o => ({ ...o, keep: true })) });
+        render();
+      } catch (e) { log(`Error: ${e.message}`); await new Promise(r => setTimeout(r, 1500)); }
+      done++;
+    }
+    log(`Done. ${items.length} photos in the list. Check the objects, then download.`);
+  };
+
+  $("#loadOld").onclick = async () => {
+    try {
+      const d = await (await fetch("assets/library/library.json", { cache: "no-store" })).json();
+      (d.scenes || []).forEach(s => items.push({ ...s, keep: true, objects: s.objects.map(o => ({ ...o, keep: true })) }));
+      render(); log(`Loaded ${(d.scenes || []).length} saved photos.`);
+    } catch { log("No saved library found yet."); }
+  };
+
+  function toJpeg(src) {
+    return new Promise(res => {
+      const img = new Image();
+      img.onload = () => { const w = Math.min(1280, img.naturalWidth || 1280), h = Math.round(w * (img.naturalHeight || 720) / (img.naturalWidth || 1280)); const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); res(c.toDataURL("image/jpeg", 0.82)); };
+      img.onerror = () => res(src); img.src = src;
+    });
+  }
+  $("#dl").onclick = async () => {
+    const keep = items.filter(it => it.keep && it.objects.filter(o => o.keep).length >= 4);
+    if (!keep.length) return log("Nothing to save: keep at least one photo with 4 or more objects.");
+    log("Compressing photos…");
+    const scenes = [];
+    for (const it of keep) scenes.push({ environment: it.environment, model: it.model, created: new Date().toISOString().slice(0, 10), image: await toJpeg(it.image), objects: it.objects.filter(o => o.keep).map(({ keep, ...o }) => o) });
+    const blob = new Blob([JSON.stringify({ version: 1, scenes })], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "library.json"; a.click();
+    log(`Saved ${scenes.length} photos (${(blob.size / 1e6).toFixed(1)} MB). Upload it to GitHub as assets/library/library.json.`);
+  };
+}
+</script>
+</body>
+</html>

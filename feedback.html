@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback · SymptomVerse</title>
+<meta name="claude:search" content="SymptomVerse is an educational web app for healthcare students. Visitors pick a condition, an everyday setting and an activity, then try tasks such as reading labels, tracing a spiral or finding objects under simulated cataract, hearing loss, essential tremor or hemianopia. Warm paper background, deep navy and teal accents, illustrated scenes. Similar to empathy or disability simulation tools.">
+<meta name="description" content="Rate your SymptomVerse experience. Anonymous one-minute survey.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="feedback">
+<main class="wrap" style="max-width:760px">
+  <section style="padding-bottom:0">
+    <span class="eyebrow">One-minute survey</span>
+    <h1 style="font-size:clamp(1.9rem,4vw,2.6rem)">How was your experience?</h1>
+    <p class="lead">Your answers are anonymous and help us measure whether SymptomVerse works as a learning tool.</p>
+  </section>
+  <section style="padding-top:24px">
+    <form class="card" id="fb">
+      <div class="field"><label for="role">I am a…</label>
+        <select id="role" name="role" required><option value="">Choose…</option><option>Medical student</option><option>Nursing student</option><option>Allied-health student</option><option>Other student</option><option>Educator</option><option>Healthcare professional</option><option>Other</option></select></div>
+      <div class="field"><label for="module">Module I tried</label>
+        <select id="module" name="module"><option value="cataract">Cataract</option><option value="hearing">Age-related Hearing Loss</option><option value="tremor">Essential Tremor</option><option value="hemianopia">Homonymous Hemianopia</option><option value="several">Several modules</option></select></div>
+      <div id="likerts"></div>
+      <div class="field"><label for="comment">Anything we should improve? (optional)</label><textarea id="comment" name="comment" rows="3"></textarea></div>
+      <button class="btn btn-primary" type="submit">Send feedback</button>
+      <div class="form-status" id="fbStatus" role="status"></div>
+    </form>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script>
+  const Q = [
+    ["q_easy", "The website was easy to use."],
+    ["q_understand", "The simulation helped me understand everyday challenges of this condition."],
+    ["q_memorable", "This was more memorable than reading or watching a video about it."],
+    ["q_respectful", "The simulation felt respectful and did not exaggerate the condition."],
+    ["q_recommend", "I would recommend using SymptomVerse in a course."],
+  ];
+  const box = document.getElementById("likerts");
+  box.innerHTML = Q.map(([k, t]) => `<fieldset class="field" style="border:0;padding:0;margin:0 0 1.1rem">
+    <legend style="font-weight:600;font-size:.92rem;margin-bottom:.4rem">${t}</legend>
+    <div class="likert">${[1,2,3,4,5].map(v => `<label><input type="radio" name="${k}" value="${v}" required><span>${v}</span></label>`).join("")}</div>
+    <div class="likert-ends"><span>Strongly disagree</span><span>Strongly agree</span></div></fieldset>`).join("");
+  try {
+    const last = JSON.parse(sessionStorage.getItem("sv_last") || "null");
+    if (last) document.getElementById("module").value = last.condition;
+    window._svLast = last;
+  } catch (_) {}
+  document.getElementById("fb").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, data = Object.fromEntries(new FormData(f));
+    const st = document.getElementById("fbStatus"); st.textContent = "Sending…";
+    await svSubmit({ type: "feedback", ...data, lastTask: window._svLast || null });
+    st.style.color = "var(--teal)"; st.textContent = "Thank you — your feedback was recorded.";
+    f.reset();
+  });
+</script>
+</body>
+</html>

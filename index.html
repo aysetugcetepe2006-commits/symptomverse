@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SymptomVerse · AI-powered interactive health simulations</title>
+<meta name="claude:search" content="SymptomVerse is an educational web app for healthcare students. Visitors pick a condition, an everyday setting and an activity, then try tasks such as reading labels, tracing a spiral or finding objects under simulated cataract, hearing loss, essential tremor or hemianopia. Warm paper background, deep navy and teal accents, illustrated scenes. Similar to empathy or disability simulation tools.">
+<meta name="description" content="SymptomVerse is an AI-powered web platform for healthcare education. Students experience how cataract, essential tremor and homonymous hemianopia can affect everyday tasks.">
+<meta property="og:title" content="SymptomVerse · AI-powered interactive health simulations">
+<meta property="og:description" content="Experience how health conditions can affect everyday tasks — a browser-based teaching aid for universities and healthcare training.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">AI-powered interactive learning</span>
+        <h1>Understand a condition by <em>doing</em>, not only reading.</h1>
+        <p class="lead">SymptomVerse lets students step into everyday scenes — a supermarket, a café, a classroom, a street — and try ordinary tasks under simulated visual, auditory, motor and neurological conditions.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="simulate.html">Try the free demo</a>
+          <a class="btn btn-ghost" href="institutions.html">For universities</a>
+        </div>
+        <p class="small muted">Runs in any modern browser · No special hardware · No sign-up for the demo</p>
+      </div>
+      <div class="hero-visual" id="heroVisual" aria-label="A supermarket aisle shown with normal vision on the left half and a simulated cataract on the right half">
+        <div class="half normal" id="heroA"></div>
+        <div class="half sim" id="heroB"></div>
+        <div class="divider"></div>
+        <span class="tag" style="left:12px">Typical vision</span>
+        <span class="tag" style="right:12px">Simulated cataract</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <span class="eyebrow">Four modules in one platform</span>
+      <h2>Visual, auditory, motor and neurological experiences</h2>
+      <p class="lead" style="margin-bottom:2rem">Each module pairs a condition-specific simulation with an active task, so students feel the challenge instead of only watching it.</p>
+      <div class="grid-4">
+        <a class="card" href="simulate.html?c=cataract" style="text-decoration:none;color:inherit">
+          <div class="icon">👁️</div><span class="pill">Visual</span>
+          <h3 style="margin-top:.6rem">Cataract</h3>
+          <p class="muted">Blur, glare and faded colours while you find and mark real objects in an AI-generated photo of a shop, café, classroom or street.</p>
+        </a>
+        <a class="card" href="simulate.html?c=hearing" style="text-decoration:none;color:inherit">
+          <div class="icon">👂</div><span class="pill">Auditory</span>
+          <h3 style="margin-top:.6rem">Age-related Hearing Loss</h3>
+          <p class="muted">High-pitched sounds fade: recognise the sounds of each place and understand spoken announcements in background noise.</p>
+        </a>
+        <a class="card" href="simulate.html?c=tremor" style="text-decoration:none;color:inherit">
+          <div class="icon">✍️</div><span class="pill">Motor</span>
+          <h3 style="margin-top:.6rem">Essential Tremor</h3>
+          <p class="muted">An involuntary rhythmic oscillation is added to your pointer while you draw a straight line, trace a spiral or write a word.</p>
+        </a>
+        <a class="card" href="simulate.html?c=hemianopia" style="text-decoration:none;color:inherit">
+          <div class="icon">🧠</div><span class="pill">Neurological</span>
+          <h3 style="margin-top:.6rem">Homonymous Hemianopia</h3>
+          <p class="muted">Half of the visual field is missing — relative to where you look — while you search a real photo for a list of objects.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#7fd1c3">How it works</span>
+      <h2>From menu to experience in four steps</h2>
+      <ol class="steps" style="margin-top:2rem">
+        <li><h3>Choose</h3><p class="muted">Pick a condition, an everyday environment and an activity from simple menus. No prompt writing.</p></li>
+        <li><h3>Generate</h3><p class="muted">Google Gemini creates a realistic photo of the place and finds the objects in it.</p></li>
+        <li><h3>Experience</h3><p class="muted">The simulation is applied on top and you complete an interactive task.</p></li>
+        <li><h3>Reflect</h3><p class="muted">See your results, compare with the simulation off, and read what helps in real life.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid-2" style="align-items:center;gap:3rem">
+      <div>
+        <span class="eyebrow">Who it is for</span>
+        <h2>Built for healthcare education</h2>
+        <p class="lead">A supplementary teaching tool for lectures, skills labs and empathy training.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Universities &amp; medical schools</h3><p class="muted small" style="margin:0">Institutional licences for faculties and course coordinators.</p></div>
+        <div class="card"><h3>Educators</h3><p class="muted small" style="margin:0">Ready-made in-class demos and discussion prompts.</p></div>
+        <div class="card"><h3>Students</h3><p class="muted small" style="margin:0">Medical, nursing and allied-health students.</p></div>
+        <div class="card"><h3>General public</h3><p class="muted small" style="margin:0">Caregivers and curious learners through free demos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:2rem">
+        <div><h2 style="margin-bottom:.3rem">Bring SymptomVerse to your course</h2><p class="muted" style="margin:0">Free pilot for the first partner institutions, educator onboarding included.</p></div>
+        <a class="btn btn-primary" href="institutions.html#pilot">Request a pilot</a>
+      </div>
+      <div class="notice" style="margin-top:1.5rem"><strong>Educational use only.</strong> SymptomVerse simulations are simplified, illustrative representations. They do not reproduce any individual patient's experience and must not be used for diagnosis or treatment.</div>
+    </div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+  const svg = SVScenes.render("supermarket");
+  document.getElementById("heroA").innerHTML = svg;
+  document.getElementById("heroB").innerHTML = svg;
+  document.querySelectorAll("#heroVisual svg").forEach(s => { s.style.width = "100%"; s.style.height = "100%"; });
+</script>
+</body>
+</html>

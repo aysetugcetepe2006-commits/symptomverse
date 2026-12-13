@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Institutions · SymptomVerse</title>
+<meta name="claude:search" content="SymptomVerse is an educational web app for healthcare students. Visitors pick a condition, an everyday setting and an activity, then try tasks such as reading labels, tracing a spiral or finding objects under simulated cataract, hearing loss, essential tremor or hemianopia. Warm paper background, deep navy and teal accents, illustrated scenes. Similar to empathy or disability simulation tools.">
+<meta name="description" content="Institutional licences, course licences and free pilots of SymptomVerse for universities, medical schools and healthcare training centres.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="institutions">
+<main>
+  <section class="hero" style="padding-bottom:24px">
+    <div class="wrap">
+      <span class="eyebrow">For universities &amp; training centres</span>
+      <h1 style="max-width:18ch">A ready-to-use teaching aid for your health curriculum</h1>
+      <p class="lead">SymptomVerse runs in the browser, needs no special hardware and fits into a lecture, a skills lab or a self-study assignment.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:24px">
+    <div class="wrap grid-3">
+      <div class="card"><div class="icon">🎓</div><h3>Designed for class</h3><p class="muted">Short, repeatable tasks (3–5 minutes) that work as an in-class demo or a pre-lecture activity.</p></div>
+      <div class="card"><div class="icon">🧠</div><h3>Active learning</h3><p class="muted">Students do the task with and without the simulation and compare their own results.</p></div>
+      <div class="card"><div class="icon">🩺</div><h3>Reviewed content</h3><p class="muted">Every module states its sources and its limits, and is reviewed with medical educators.</p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow">Plans</span>
+      <h2>Licences that match how you teach</h2>
+      <div class="grid-4" style="margin-top:1.5rem">
+        <div class="card price-card">
+          <h3>Free demo</h3><div class="price">$0</div>
+          <ul><li>All four demo modules</li><li>Realistic AI photos (limited daily use)</li><li>No account needed</li></ul>
+          <a class="btn btn-ghost btn-sm" href="simulate.html">Start now</a>
+        </div>
+        <div class="card price-card">
+          <h3>Course licence</h3><div class="price" style="font-size:1.25rem">Per course, per semester</div>
+          <ul><li>One course, unlimited students</li><li>All modules + AI scenes</li><li>Instructor guide &amp; discussion prompts</li></ul>
+          <a class="btn btn-ghost btn-sm" href="#pilot">Ask for a quote</a>
+        </div>
+        <div class="card price-card featured">
+          <span class="pill" style="align-self:flex-start">Main model</span>
+          <h3 style="margin-top:.5rem">Institutional licence</h3><div class="price" style="font-size:1.25rem">Annual, per faculty</div>
+          <ul><li>All courses in the faculty</li><li>Educator onboarding session</li><li>Usage and feedback summary</li><li>Email support</li></ul>
+          <a class="btn btn-primary btn-sm" href="#pilot">Request a pilot</a>
+        </div>
+        <div class="card price-card">
+          <h3>Module bundles</h3><div class="price" style="font-size:1.25rem">Add-on</div>
+          <ul><li>Specialised module packs (e.g. vision, hearing, neurology)</li><li>Custom environments for your programme</li><li>Future educator tools</li></ul>
+          <a class="btn btn-ghost btn-sm" href="#pilot">Contact us</a>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:1rem">Revenue comes from institutional licences and module bundles. The free demo exists to raise awareness; advertising is not part of the model.</p>
+    </div>
+  </section>
+
+  <section class="band" id="pilot">
+    <div class="wrap grid-2" style="gap:3rem">
+      <div>
+        <span class="eyebrow" style="color:#7fd1c3">Pilot programme</span>
+        <h2>Try SymptomVerse with your students</h2>
+        <p class="muted">We are looking for medical faculties and healthcare educators to pilot the platform, review content and help us measure learning impact.</p>
+        <ul class="muted">
+          <li>Free access during the pilot period</li>
+          <li>An onboarding session for instructors</li>
+          <li>A short student survey before and after the session</li>
+        </ul>
+      </div>
+      <form class="card" id="pilotForm" style="color:var(--ink);background:#fff">
+        <div class="field"><label for="pn">Name</label><input type="text" id="pn" name="name" required></div>
+        <div class="field"><label for="pe">Work email</label><input type="email" id="pe" name="email" required></div>
+        <div class="field"><label for="pi">Institution / faculty</label><input type="text" id="pi" name="institution" required></div>
+        <div class="field"><label for="pr">Role</label>
+          <select id="pr" name="role"><option>Faculty member / lecturer</option><option>Course coordinator</option><option>EdTech / digital learning team</option><option>Student representative</option><option>Other</option></select></div>
+        <div class="field"><label for="pm">How would you like to use it? (optional)</label><textarea id="pm" name="message" rows="3"></textarea></div>
+        <label style="font-weight:400;font-size:.85rem;display:flex;gap:.5rem;align-items:flex-start"><input type="checkbox" required style="margin-top:.3rem"> I agree that SymptomVerse may contact me about the pilot. My details are used only for this purpose.</label>
+        <button class="btn btn-primary" style="margin-top:1rem" type="submit">Send request</button>
+        <div class="form-status" id="pilotStatus" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script>
+  document.getElementById("pilotForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, data = Object.fromEntries(new FormData(f));
+    const st = document.getElementById("pilotStatus");
+    st.textContent = "Sending…";
+    await svSubmit({ type: "pilot", ...data });
+    st.style.color = "var(--teal)"; st.textContent = "Thank you! We will get back to you within a few working days.";
+    f.reset();
+  });
+</script>
+</body>
+</html>
